@@ -2,7 +2,7 @@
 
 姓名：杨欣　学号：2025280305
 
-本报告记录本次由 AI 辅助完成的本地软件仿真实验。依据教师 PRD 与仓库 main 的 896d74990a3439f60526ee929dffe77058b7145b 版本实现；未连接真实电话网。本地验收完成后，按用户要求提交至 GitHub；提交信息与云端结果另行记录，以 PR 页面为准。
+本报告记录本次由 AI 辅助完成的软件仿真实验。依据教师 PRD 与仓库 main 的 896d74990a3439f60526ee929dffe77058b7145b 版本实现；未连接真实电话网。本地验收完成后，按用户要求通过账号 SofiaRuby845 提交至 GitHub，已创建[教师仓库 PR #8](https://github.com/jwentong/experiment04/pull/8)。云端评分以该 PR 与教师 Actions 的实际运行记录为准，本报告不将本地通过结果当成云端分数。
 
 ## 原理与手算
 整机采用确定性离散事件模型。事件队列以整数毫秒和入队序号排序，因此同一时刻的先后关系可以复现。主叫摘机后预留主叫资源，在 COLLECTING 状态收号；号码分析优先判断完整本地号码，再从完整出局路由中选最长前缀。成功申请被叫或中继后进入 RINGING，应答时通过 connect_pair 建立双向 T/S 映射，转入 CONNECTED；挂机或有效超时进入 ENDED，释放资源并生成唯一话单。
@@ -26,4 +26,7 @@ trunk_reuse 的真实事件日志显示400ms占用T1，800ms应答，1200ms外�
 本模型用字节模式代替真实语音，只描述有限端点和T/S映射，不包含SIP、真实PCM硬件、信令互通、实时调度或真实计费规则。已验证本地脚本、模块和HTTP接口；没有把浏览器人工操作写成已完成，云端评分以实际运行记录为准。期末可在现有状态机、资源池和可复现实验日志基础上增加端点规模、呼叫转移和持久化，扩展后仍需检查交换映射冲突与结束清理不变量。
 
 ## 证据索引
-先行失败：evidence/tdd_red.txt；基础模块通过：evidence/tdd_green.txt；整机与新增边界测试：evidence/core_tests.txt；最终全量验证：evidence/final_tests.txt。场景明细、逐事件日志、话单、统计和资源图位于results/。本地提交历史可用交付包中的开发历史.bundle复核。
+先行失败：evidence/tdd_red.txt；基础模块通过：evidence/tdd_green.txt；整机与新增边界测试：evidence/core_tests.txt；首次全量验证：evidence/final_tests.txt。场景明细、逐事件日志、话单、统计和资源图位于results/。原始 TDD 日志及 evidence/verification.json 保留为本地阶段的历史快照，其中未进行云端提交的描述仅指当时状态。文中 d531c1f、0ae7fdd、c29975b 均为本地开发提交编号，可从仓库中的开发历史.bundle复核，不是本次 Fork 分支的提交编号。
+
+## GitHub提交记录
+已提交至 [SofiaRuby845/experiment04](https://github.com/SofiaRuby845/experiment04)，分支为 submission-2025280305；教师仓库的接收分支为 main。PR 标题为“现代交换实验04-杨欣-2025280305”，地址为 https://github.com/jwentong/experiment04/pull/8 。首次 GitHub 提交为 48c681052816d769dc0dc9df4c54b6a0679b001d，后续补充沿用同一 PR 分支。云端运行状态与最终分数以 PR 和[教师 Actions](https://github.com/jwentong/experiment04/actions)为准。
