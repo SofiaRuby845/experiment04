@@ -2,6 +2,8 @@
 
 姓名：杨欣　学号：2025280305
 
+班级：现代交换原理-星期一致理楼L3-714
+
 本报告记录本次由 AI 辅助完成的软件仿真实验。依据教师 PRD 与仓库 main 的 896d74990a3439f60526ee929dffe77058b7145b 版本实现；未连接真实电话网。本地验收完成后，按用户要求通过账号 SofiaRuby845 提交至 GitHub，已创建[教师仓库 PR #8](https://github.com/jwentong/experiment04/pull/8)。云端评分以该 PR 与教师 Actions 的实际运行记录为准，本报告不将本地通过结果当成云端分数。
 
 ## 原理与手算
@@ -30,3 +32,12 @@ trunk_reuse 的真实事件日志显示400ms占用T1，800ms应答，1200ms外�
 
 ## GitHub提交记录
 已提交至 [SofiaRuby845/experiment04](https://github.com/SofiaRuby845/experiment04)，分支为 submission-2025280305；教师仓库的接收分支为 main。PR 标题为“现代交换实验04-杨欣-2025280305”，地址为 https://github.com/jwentong/experiment04/pull/8 。首次 GitHub 提交为 48c681052816d769dc0dc9df4c54b6a0679b001d，后续补充沿用同一 PR 分支。云端运行状态与最终分数以 PR 和[教师 Actions](https://github.com/jwentong/experiment04/actions)为准。
+
+
+## 模块关系图
+![用户事件、呼叫控制、资源管理与T/S交换的关系](evidence/system_relationship.png)
+
+Project负责业务状态转换，resolve只分析号码，ResourcePool管理归属，connect_pair建立双向T/S映射。挂机和有效超时汇入finish，清理后生成话单；snapshot汇总状态、资源与统计供操作台及结果文件读取。逐项场景证据见ACCEPTANCE.md的“逐项场景验收”。
+
+## 已取得的云端结果
+补齐班级前的报告提交 `2c59c0abb891d82df3c5ee3d97d322402167e894` 已获得教师自动评分：实验70/70、报告30/30、总分100/100，身份匹配杨欣2025280305。证据为 [教师评分运行](https://github.com/jwentong/experiment04/actions/runs/47738769900) 和 `evidence/cloud_grade_2c59c0a.json`。该分数属于注明的历史版本；本次补全后仍向PR #8推送，以最新提交对应评分确认重新上交。报告自动评分核查结构及交付完整性，不等同教师人工内容评价。
